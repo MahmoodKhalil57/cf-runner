@@ -1,6 +1,6 @@
 {
   "name": "cf-runner",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "private": true,
   "description": "A Payload-compatible full-stack runner on Cloudflare: one Worker serves a Payload config's REST API from D1 (uploads in R2) and the app's pages as static assets. The same engine as mock-runner. Knows no project and no dashboard.",
   "type": "module",
@@ -18,7 +18,7 @@
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.1"
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.3.2"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.1",
