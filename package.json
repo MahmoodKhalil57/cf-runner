@@ -17,7 +17,7 @@
     "check": "vp check"
   },
   "dependencies": {
-    "mock-runner": "link:mock-runner"
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.1",
