@@ -19,11 +19,21 @@ const mode = at > 0 ? (process.argv[at + 1] ?? "cf.local") : "cf.local";
 Object.assign(process.env, loadEnv(mode, root, ""));
 const D1_TARGET = process.env.D1_TARGET === "remote" ? "remote" : "local";
 const reset = process.argv.includes("--reset");
-const { default: config } = await import(pathToFileURL(path.join(root, "src/config.ts")).href);
+const { default: config } = await import(pathToFileURL(path.join(root, "payloadcms-config/config.ts")).href);
 
+type Seeds = ReturnType<typeof seedsFromDir>;
+const merge = (a: Seeds, b: Seeds): Seeds => ({
+  collections: { ...a.collections, ...b.collections },
+  globals: { ...a.globals, ...b.globals },
+});
 const file = path.join(root, ".wrangler", "seed.sql");
 mkdirSync(path.dirname(file), { recursive: true });
-writeFileSync(file, await seedSql(config, seedsFromDir(path.join(root, "src/seed")), { reset }));
+writeFileSync(
+  file,
+  await seedSql(config, merge(seedsFromDir(path.join(root, "base-seed")), seedsFromDir(path.join(root, "mock-seed"))), {
+    reset,
+  }),
+);
 const run = spawnSync("wrangler", ["d1", "execute", database, `--${D1_TARGET}`, "--file", file, "--yes"], {
   cwd: root,
   stdio: "inherit",

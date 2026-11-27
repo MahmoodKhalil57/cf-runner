@@ -5,7 +5,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 export function cfBackend({ configPath = "./wrangler.jsonc", root = process.cwd() } = {}) {
   const dir = path.join(root, "node_modules", ".cache", "cf-runner");
   const main = path.join(dir, "worker.ts");
-  const config = path.join(root, "src", "config.ts").split(path.sep).join("/");
+  const config = path.join(root, "payloadcms-config", "config.ts").split(path.sep).join("/");
   mkdirSync(dir, { recursive: true });
   writeFileSync(
     main,
