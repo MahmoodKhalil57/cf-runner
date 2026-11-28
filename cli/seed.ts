@@ -19,7 +19,10 @@ const mode = at > 0 ? (process.argv[at + 1] ?? "cf.local") : "cf.local";
 Object.assign(process.env, loadEnv(mode, root, ""));
 const D1_TARGET = process.env.D1_TARGET === "remote" ? "remote" : "local";
 const reset = process.argv.includes("--reset");
-const { default: config } = await import(pathToFileURL(path.join(root, "payloadcms-config/config.ts")).href);
+const { backendOf } = await import("saastemlycrm-design-system/contracts");
+const { default: backend } = await import(pathToFileURL(path.join(root, "payloadcms-config-backend/config.ts")).href);
+const { code } = await import(pathToFileURL(path.join(root, "lib/code.ts")).href);
+const config = backendOf(backend, code);
 
 type Seeds = ReturnType<typeof seedsFromDir>;
 const merge = (a: Seeds, b: Seeds): Seeds => ({
