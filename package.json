@@ -1,6 +1,6 @@
 {
   "name": "cf-runner",
-  "version": "1.4.9",
+  "version": "1.4.10",
   "private": true,
   "description": "A Payload-compatible full-stack runner on Cloudflare: one Worker serves a Payload config's REST API from D1 (uploads in R2) and the app's pages as static assets. The same engine as mock-runner. Knows no project and no dashboard.",
   "type": "module",
@@ -18,8 +18,8 @@
     "postinstall": "node -e \"try{require('../../link-siblings.cjs')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}\""
   },
   "dependencies": {
-    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.9",
-    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.16.0"
+    "mock-runner": "git+https://github.com/MahmoodKhalil57/mock-runner.git#v1.4.10",
+    "saastemlycrm-design-system": "git+https://github.com/MahmoodKhalil57/saastemlycrm-design-system.git#v1.16.1"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.1",
