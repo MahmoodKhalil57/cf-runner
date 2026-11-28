@@ -20,7 +20,7 @@ Object.assign(process.env, loadEnv(mode, root, ""));
 const D1_TARGET = process.env.D1_TARGET === "remote" ? "remote" : "local";
 const reset = process.argv.includes("--reset");
 const { backendOf } = await import("saastemlycrm-design-system/contracts");
-const { default: backend } = await import(pathToFileURL(path.join(root, "payloadcms-config-backend/config.ts")).href);
+const { default: backend } = await import(pathToFileURL(path.join(root, "lib/backend.ts")).href);
 const { code } = await import(pathToFileURL(path.join(root, "lib/code.ts")).href);
 const config = backendOf(backend, code);
 

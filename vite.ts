@@ -13,7 +13,7 @@ export function cfBackend({ configPath = "./wrangler.jsonc", root = process.cwd(
     [
       'import { createWorker } from "cf-runner/worker";',
       'import { backendOf } from "saastemlycrm-design-system/contracts";',
-      `import backend from ${at("payloadcms-config-backend/config.ts")};`,
+      `import backend from ${at("lib/backend.ts")};`,
       `import { code } from ${at("lib/code.ts")};`,
       "",
       "export default createWorker({ config: backendOf(backend, code) });",
